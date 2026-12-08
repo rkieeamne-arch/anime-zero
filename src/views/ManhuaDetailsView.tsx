@@ -5,7 +5,7 @@ import { Manhua, Chapter, ScraperSource, UserProfile, ReadingListItem } from '..
 import { scrapeMangaDetails, scrapeMangaChapters, scrapeChapterPages, resolveSourceForManhua, resolveSourceForChapter } from '../utils/scraper';
 import { saveDownloadedChapter, getAllDownloadedChapterIds } from '../utils/offlineDb';
 import { fetchImageAsBlob } from '../utils/imageFetcher';
-import { getProxiedUrl } from '../sources/fetch';
+import { getProxiedUrl, unwrapProxiedUrl } from '../sources/fetch';
 import AddToListPicker from '../components/AddToListPicker';
 import WorkCommentsSection from '../components/WorkCommentsSection';
 
@@ -895,7 +895,14 @@ export default function ManhuaDetailsView({
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"
                 onError={(e) => {
-                  (e.target as HTMLImageElement).style.display = 'none';
+                  const img = e.currentTarget;
+                  const direct = unwrapProxiedUrl(displayCover);
+                  if (direct && img.dataset.fallbackTried !== '1' && img.src !== direct) {
+                    img.dataset.fallbackTried = '1';
+                    img.src = direct;
+                  } else {
+                    img.style.display = 'none';
+                  }
                 }}
               />
             ) : (
@@ -926,7 +933,14 @@ export default function ManhuaDetailsView({
                   className="w-full h-full object-cover"
                   referrerPolicy="no-referrer"
                   onError={(e) => {
-                    (e.target as HTMLImageElement).style.display = 'none';
+                    const img = e.currentTarget;
+                    const direct = unwrapProxiedUrl(displayCover);
+                    if (direct && img.dataset.fallbackTried !== '1' && img.src !== direct) {
+                      img.dataset.fallbackTried = '1';
+                      img.src = direct;
+                    } else {
+                      img.style.display = 'none';
+                    }
                   }}
                 />
               ) : (

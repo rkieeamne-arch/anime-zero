@@ -369,8 +369,8 @@ function isFirestoreUnavailableError(err: any): boolean {
   );
 }
 
-async function loadState(db: Firestore): Promise<ArabicManhwaDiscordState> {
-  if (firestoreAvailable) {
+async function loadState(db: Firestore | null): Promise<ArabicManhwaDiscordState> {
+  if (db && firestoreAvailable) {
     try {
       const snap = await db.collection(FIRESTORE_COLLECTION).doc(FIRESTORE_DOC).get();
       if (snap.exists) {
@@ -419,7 +419,7 @@ async function loadState(db: Firestore): Promise<ArabicManhwaDiscordState> {
   }
 }
 
-async function saveState(db: Firestore, state: ArabicManhwaDiscordState): Promise<void> {
+async function saveState(db: Firestore | null, state: ArabicManhwaDiscordState): Promise<void> {
   const compacted: ArabicManhwaDiscordState = {
     ...state,
     knownWorkKeys: Array.from(new Set(state.knownWorkKeys)).slice(-1500),
@@ -435,7 +435,7 @@ async function saveState(db: Firestore, state: ArabicManhwaDiscordState): Promis
     // Best-effort tmp persistence
   }
 
-  if (!firestoreAvailable) return;
+  if (!db || !firestoreAvailable) return;
 
   try {
     await db.collection(FIRESTORE_COLLECTION).doc(FIRESTORE_DOC).set(compacted, { merge: true });
@@ -1185,7 +1185,7 @@ function buildNewChapterDiscordPayload(ch: ScrapedChapterCandidate, appBaseUrl: 
 
 // ---------- Main Sync Orchestrator ----------
 
-export async function getArabicManhwaDiscordStatus(db: Firestore): Promise<DiscordRoomStatus> {
+export async function getArabicManhwaDiscordStatus(db: Firestore | null): Promise<DiscordRoomStatus> {
   const webhookUrl = getConfiguredWebhookUrl();
   const state = await loadState(db);
   return {
@@ -1199,7 +1199,7 @@ export async function getArabicManhwaDiscordStatus(db: Firestore): Promise<Disco
 }
 
 export async function syncArabicManhwaToDiscord(
-  db: Firestore,
+  db: Firestore | null,
   options: { appBaseUrl?: string; minCooldownMs?: number } = {}
 ): Promise<DiscordSyncSummary> {
   const webhookUrl = getConfiguredWebhookUrl();
@@ -1481,7 +1481,7 @@ export async function syncArabicManhwaToDiscord(
 
 let workerStarted = false;
 
-export function startDiscordArabicManhwaWorker(db: Firestore): void {
+export function startDiscordArabicManhwaWorker(db: Firestore | null): void {
   if (workerStarted) return;
   workerStarted = true;
 

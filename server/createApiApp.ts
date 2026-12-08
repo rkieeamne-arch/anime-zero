@@ -3,31 +3,63 @@ process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
 
 import 'dotenv/config';
 import express from 'express';
+import fs from 'fs';
+import path from 'path';
 import cloudscraper from 'cloudscraper';
 import * as cheerio from 'cheerio';
-import { mockManhuas } from '../src/data';
 import {
   getArabicManhwaDiscordStatus,
   rememberAppBaseUrl,
   syncArabicManhwaToDiscord,
 } from './discordArabicManhwa';
 import { initializeApp, getApps } from 'firebase-admin/app';
-import { getFirestore, FieldValue } from 'firebase-admin/firestore';
+import { getFirestore, FieldValue, type Firestore } from 'firebase-admin/firestore';
 import { getAuth } from 'firebase-admin/auth';
-import firebaseConfig from '../firebase-applet-config.json';
 import iconv from 'iconv-lite';
 import { Readable } from 'stream';
 import { GoogleGenAI } from '@google/genai';
 import { webcrypto } from 'crypto';
 
-// Initialize Firebase Admin once with configured projectId
-if (!getApps().length) {
-  initializeApp({
-    projectId: firebaseConfig.projectId,
-  });
+function loadFirebaseRuntimeConfig(): { projectId?: string; firestoreDatabaseId?: string } {
+  const candidates = [
+    path.resolve(process.cwd(), 'firebase-applet-config.json'),
+    path.resolve(process.cwd(), '..', 'firebase-applet-config.json'),
+  ];
+  for (const candidate of candidates) {
+    try {
+      if (fs.existsSync(candidate)) {
+        const parsed = JSON.parse(fs.readFileSync(candidate, 'utf8'));
+        if (parsed && typeof parsed === 'object') {
+          return parsed;
+        }
+      }
+    } catch {}
+  }
+  return {
+    projectId: process.env.FIREBASE_PROJECT_ID || process.env.VITE_FIREBASE_PROJECT_ID,
+    firestoreDatabaseId: process.env.FIREBASE_DATABASE_ID,
+  };
 }
-const firestoreDatabaseId = (firebaseConfig as { firestoreDatabaseId?: string }).firestoreDatabaseId;
-export const db = firestoreDatabaseId ? getFirestore(firestoreDatabaseId) : getFirestore();
+
+let dbInstance: Firestore | null = null;
+try {
+  const firebaseConfig = loadFirebaseRuntimeConfig();
+  if (!getApps().length && firebaseConfig.projectId) {
+    initializeApp({
+      projectId: firebaseConfig.projectId,
+    });
+  }
+  if (getApps().length) {
+    dbInstance = firebaseConfig.firestoreDatabaseId
+      ? getFirestore(firebaseConfig.firestoreDatabaseId)
+      : getFirestore();
+  }
+} catch (err) {
+  console.warn('[Server] Firebase Admin initialization skipped:', err);
+  dbInstance = null;
+}
+
+export const db: Firestore | null = dbInstance;
 
 function getGenAIClient(): GoogleGenAI | null {
   const apiKey = (process.env.GEMINI_API_KEY || '').trim();
@@ -417,6 +449,9 @@ export function createApiApp(): express.Express {
 
   // XP route
   app.post('/api/xp/add', authenticate, async (req, res) => {
+    if (!db) {
+      return res.status(503).json({ error: 'Database unavailable' });
+    }
     const user = (req as any).user;
     const rawAmount = Number(req.body?.amount);
     if (!Number.isFinite(rawAmount) || rawAmount <= 0 || rawAmount > 100) {
@@ -429,6 +464,9 @@ export function createApiApp(): express.Express {
 
   // Comments route
   app.post('/api/comments', authenticate, async (req, res) => {
+    if (!db) {
+      return res.status(503).json({ error: 'Database unavailable' });
+    }
     const user = (req as any).user;
     const manhuaId = String(req.body?.manhuaId || '').trim().slice(0, 200);
     const content = String(req.body?.content || '').trim().slice(0, 2000);
@@ -2372,7 +2410,12 @@ export function createApiApp(): express.Express {
     }
   });
 
+  app.get('/api/health', (_req, res) => {
+    res.json({ ok: true, runtime: process.env.VERCEL ? 'vercel' : 'node' });
+  });
+
   app.all('/api/proxy', async (req, res) => {
+    res.setHeader('X-Az-Proxy', '1');
     let targetUrl = String(req.query.url || '');
     if (!targetUrl) {
       return res.status(400).json({ error: 'URL is required' });
@@ -3240,7 +3283,7 @@ export function createApiApp(): express.Express {
   });
 
   // Dynamic Sitemap Generator
-  app.get('/sitemap.xml', async (req, res) => {
+  app.get(['/sitemap.xml', '/api/sitemap'], async (req, res) => {
     const protocol = req.headers['x-forwarded-proto'] || 'https';
     const host = req.headers.host || 'manhwa-world.onrender.com';
     const baseUrl = `${protocol}://${host}`;
@@ -3275,12 +3318,6 @@ export function createApiApp(): express.Express {
 
     for (const slug of activeSlugs) {
       xml += `  <url>\n    <loc>${baseUrl}/?manga=${slug}</loc>\n    <changefreq>daily</changefreq>\n    <priority>0.8</priority>\n  </url>\n`;
-    }
-
-    for (const manhua of mockManhuas) {
-      if (!activeSlugs.includes(manhua.id)) {
-        xml += `  <url>\n    <loc>${baseUrl}/?manga=${manhua.id}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.7</priority>\n  </url>\n`;
-      }
     }
 
     xml += `</urlset>`;

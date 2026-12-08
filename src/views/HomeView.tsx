@@ -19,7 +19,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Anime, Chapter, Manhua } from "../types";
-import { getProxiedUrl } from "../sources/fetch";
+import { getProxiedUrl, unwrapProxiedUrl } from "../sources/fetch";
 import {
   fetchHomeLiveFeed,
   formatRelativeArabicTime,
@@ -147,15 +147,26 @@ function WorkCover({
   isAnime?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
+  const [useDirectFallback, setUseDirectFallback] = useState(false);
 
-  const src = useMemo(() => {
-    if (!coverUrl) return "";
-    let clean = coverUrl.trim();
+  const { proxiedSrc, directSrc } = useMemo(() => {
+    if (!coverUrl) return { proxiedSrc: "", directSrc: "" };
+    let clean = unwrapProxiedUrl(coverUrl) || coverUrl.trim();
     if (clean.startsWith("http://")) clean = clean.replace("http://", "https://");
-    return getProxiedUrl(clean) || clean;
+    return {
+      proxiedSrc: getProxiedUrl(clean) || clean,
+      directSrc: clean,
+    };
   }, [coverUrl]);
 
-  if (failed || !src) {
+  useEffect(() => {
+    setFailed(false);
+    setUseDirectFallback(false);
+  }, [coverUrl]);
+
+  const activeSrc = useDirectFallback ? directSrc : proxiedSrc;
+
+  if (failed || !activeSrc) {
     return (
       <div className="w-full h-full bg-gradient-to-br from-[#231713] via-[#120b0d] to-[#070507] flex flex-col items-center justify-center p-2.5 text-center">
         {isAnime ? (
@@ -172,13 +183,19 @@ function WorkCover({
 
   return (
     <img
-      src={src}
+      src={activeSrc}
       alt={title}
       loading="lazy"
       decoding="async"
       referrerPolicy="no-referrer"
       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-      onError={() => setFailed(true)}
+      onError={() => {
+        if (!useDirectFallback && directSrc && directSrc !== proxiedSrc) {
+          setUseDirectFallback(true);
+        } else {
+          setFailed(true);
+        }
+      }}
     />
   );
 }

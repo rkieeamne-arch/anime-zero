@@ -1,5 +1,15 @@
+import type { IncomingMessage, ServerResponse } from 'http';
 import { createApiApp } from '../server/createApiApp';
 
-const app = createApiApp();
+let appInstance: ReturnType<typeof createApiApp> | null = null;
 
-export default app;
+function getApp() {
+  if (!appInstance) {
+    appInstance = createApiApp();
+  }
+  return appInstance;
+}
+
+export default function handler(req: IncomingMessage, res: ServerResponse) {
+  return getApp()(req as any, res as any);
+}

@@ -7,7 +7,7 @@ import { Manhua, Chapter, ReaderSettings, ManhuaComment, ReadingHistoryItem, Scr
 import { mockComments } from '../data';
 import { scrapeChapterPages, resolveSourceForChapter } from '../utils/scraper';
 import { getDownloadedChapterPages } from '../utils/offlineDb';
-import { getProxiedUrl } from '../sources/fetch';
+import { getProxiedUrl, unwrapProxiedUrl } from '../sources/fetch';
 
 const EMPTY_SOURCES: ScraperSource[] = [];
 
@@ -582,6 +582,14 @@ export default function ReaderView({
                   className="w-full max-w-full md:max-w-2xl lg:max-w-3xl xl:max-w-4xl h-auto object-contain block mx-auto"
                   loading="lazy"
                   referrerPolicy="no-referrer"
+                  onError={(e) => {
+                    const img = e.currentTarget;
+                    const direct = unwrapProxiedUrl(pageUrl);
+                    if (direct && img.dataset.fallbackTried !== '1' && img.src !== direct) {
+                      img.dataset.fallbackTried = '1';
+                      img.src = direct;
+                    }
+                  }}
                 />
               </div>
             ))}
@@ -597,6 +605,14 @@ export default function ReaderView({
                 alt={`الصفحة ${currentPageIndex + 1}`}
                 className="w-full h-auto object-contain mx-auto max-h-[90vh]"
                 referrerPolicy="no-referrer"
+                onError={(e) => {
+                  const img = e.currentTarget;
+                  const direct = unwrapProxiedUrl(displayPages[currentPageIndex]);
+                  if (direct && img.dataset.fallbackTried !== '1' && img.src !== direct) {
+                    img.dataset.fallbackTried = '1';
+                    img.src = direct;
+                  }
+                }}
               />
               <div className="absolute top-2 left-2 px-2.5 py-1 bg-black/85 rounded-lg text-xs font-bold text-red-500 border border-zinc-800 shadow-md">
                 صفحة {currentPageIndex + 1} / {displayPages.length}
@@ -635,6 +651,14 @@ export default function ReaderView({
                 alt={`الصفحة ${currentPageIndex + 1}`}
                 className="w-full h-auto object-contain mx-auto max-h-[90vh]"
                 referrerPolicy="no-referrer"
+                onError={(e) => {
+                  const img = e.currentTarget;
+                  const direct = unwrapProxiedUrl(displayPages[currentPageIndex]);
+                  if (direct && img.dataset.fallbackTried !== '1' && img.src !== direct) {
+                    img.dataset.fallbackTried = '1';
+                    img.src = direct;
+                  }
+                }}
               />
               <div className="absolute top-2 left-2 px-2.5 py-1 bg-black/85 rounded-lg text-xs font-bold text-red-500 border border-zinc-800 shadow-md">
                 صفحة {currentPageIndex + 1} / {displayPages.length}
