@@ -1,0 +1,409 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core Identity & Format Helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser()
+        && request.auth.token.email is string
+        && request.auth.token.email == 'rkieeamne@gmail.com';
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Entity Validators (Sync with firebase-blueprint.json)
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'updatedAt'])
+        && data.keys().hasOnly([
+          'uid',
+          'displayName',
+          'titleBadge',
+          'bio',
+          'avatarUrl',
+          'avatarPresetId',
+          'accent',
+          'cardStyle',
+          'updatedAt'
+        ])
+        && data.uid is string && data.uid == request.auth.uid && data.uid == userId && data.uid.size() <= 128
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 60
+        && data.updatedAt is string && data.updatedAt.size() >= 1 && data.updatedAt.size() <= 64
+        && (!('titleBadge' in data) || (data.titleBadge is string && data.titleBadge.size() <= 60))
+        && (!('bio' in data) || (data.bio is string && data.bio.size() <= 240))
+        && (!('avatarUrl' in data) || (data.avatarUrl is string && data.avatarUrl.size() <= 1000))
+        && (!('avatarPresetId' in data) || (data.avatarPresetId is string && data.avatarPresetId.size() <= 40))
+        && (!('accent' in data) || (data.accent is string && data.accent in ['crimson', 'purple', 'emerald', 'sky', 'amber']))
+        && (!('cardStyle' in data) || (data.cardStyle is string && data.cardStyle in ['clean', 'glow', 'classic']));
+    }
+
+    function isValidSitePreferences(data, userId) {
+      return data.keys().hasAll(['uid', 'showAnime', 'showManhwa', 'themeMode', 'updatedAt'])
+        && data.keys().hasOnly([
+          'uid',
+          'showAnime',
+          'showManhwa',
+          'showForeignManhwa',
+          'showMovies',
+          'themeMode',
+          'performanceMode',
+          'enableNewWorkNotifications',
+          'updatedAt'
+        ])
+        && data.uid is string && data.uid == request.auth.uid && data.uid == userId && data.uid.size() <= 128
+        && data.showAnime is bool
+        && data.showManhwa is bool
+        && data.themeMode is string && data.themeMode in ['default', 'dark', 'light']
+        && data.updatedAt is string && data.updatedAt.size() >= 1 && data.updatedAt.size() <= 64
+        && (!('showForeignManhwa' in data) || data.showForeignManhwa is bool)
+        && (!('showMovies' in data) || data.showMovies is bool)
+        && (!('performanceMode' in data) || data.performanceMode is bool)
+        && (!('enableNewWorkNotifications' in data) || data.enableNewWorkNotifications is bool);
+    }
+
+    function isValidReadingListItem(data, userId) {
+      return data.keys().hasAll(['uid', 'manhuaId', 'manhuaTitle', 'listType', 'addedAt'])
+        && data.keys().hasOnly([
+          'uid',
+          'manhuaId',
+          'manhuaTitle',
+          'manhuaCover',
+          'listType',
+          'workType',
+          'sourceId',
+          'sourceUrl',
+          'addedAt'
+        ])
+        && data.uid is string && data.uid == request.auth.uid && data.uid == userId && data.uid.size() <= 128
+        && data.manhuaId is string && data.manhuaId.size() >= 1 && data.manhuaId.size() <= 200
+        && data.manhuaTitle is string && data.manhuaTitle.size() >= 1 && data.manhuaTitle.size() <= 250
+        && data.listType is string && data.listType in ['watched', 'reading', 'plan', 'dropped', 'favorite']
+        && data.addedAt is string && data.addedAt.size() >= 1 && data.addedAt.size() <= 64
+        && (!('manhuaCover' in data) || (data.manhuaCover is string && data.manhuaCover.size() <= 1000))
+        && (!('workType' in data) || (data.workType is string && data.workType in ['manhua', 'novel', 'anime']))
+        && (!('sourceId' in data) || (data.sourceId is string && data.sourceId.size() <= 60))
+        && (!('sourceUrl' in data) || (data.sourceUrl is string && data.sourceUrl.size() <= 1000));
+    }
+
+    function isValidHistoryItem(data, userId) {
+      return data.keys().hasAll(['uid', 'manhuaId', 'manhuaTitle', 'chapterId', 'lastReadTime'])
+        && data.keys().hasOnly([
+          'uid',
+          'manhuaId',
+          'manhuaTitle',
+          'manhuaCover',
+          'chapterId',
+          'chapterTitle',
+          'chapterNumber',
+          'progressPercent',
+          'pageIndex',
+          'lastReadTime'
+        ])
+        && data.uid is string && data.uid == request.auth.uid && data.uid == userId && data.uid.size() <= 128
+        && data.manhuaId is string && data.manhuaId.size() >= 1 && data.manhuaId.size() <= 200
+        && data.manhuaTitle is string && data.manhuaTitle.size() >= 1 && data.manhuaTitle.size() <= 250
+        && data.chapterId is string && data.chapterId.size() >= 1 && data.chapterId.size() <= 200
+        && data.lastReadTime is string && data.lastReadTime.size() >= 1 && data.lastReadTime.size() <= 64
+        && (!('manhuaCover' in data) || (data.manhuaCover is string && data.manhuaCover.size() <= 1000))
+        && (!('chapterTitle' in data) || (data.chapterTitle is string && data.chapterTitle.size() <= 200))
+        && (!('chapterNumber' in data) || (data.chapterNumber is number && data.chapterNumber >= 0 && data.chapterNumber <= 100000))
+        && (!('progressPercent' in data) || (data.progressPercent is number && data.progressPercent >= 0 && data.progressPercent <= 100))
+        && (!('pageIndex' in data) || (data.pageIndex is number && data.pageIndex >= 0 && data.pageIndex <= 5000));
+    }
+
+    function isValidWatchedEpisode(data, userId) {
+      return data.keys().hasAll(['uid', 'key', 'animeTitle', 'episodeNumber', 'watchedAt'])
+        && data.keys().hasOnly([
+          'uid',
+          'key',
+          'animeUrl',
+          'episodeUrl',
+          'episodeNumber',
+          'animeTitle',
+          'watchedAt'
+        ])
+        && data.uid is string && data.uid == request.auth.uid && data.uid == userId && data.uid.size() <= 128
+        && data.key is string && data.key.size() >= 1 && data.key.size() <= 400
+        && data.animeTitle is string && data.animeTitle.size() >= 1 && data.animeTitle.size() <= 250
+        && data.episodeNumber is number && data.episodeNumber >= 0 && data.episodeNumber <= 100000
+        && data.watchedAt is string && data.watchedAt.size() >= 1 && data.watchedAt.size() <= 64
+        && (!('animeUrl' in data) || (data.animeUrl is string && data.animeUrl.size() <= 1000))
+        && (!('episodeUrl' in data) || (data.episodeUrl is string && data.episodeUrl.size() <= 1000));
+    }
+
+    function isValidSiteAnnouncement(data, announcementId) {
+      return data.keys().hasAll([
+          'id',
+          'title',
+          'body',
+          'categoryLabel',
+          'displayType',
+          'active',
+          'createdByUid',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'title',
+          'body',
+          'categoryLabel',
+          'displayType',
+          'active',
+          'createdByUid',
+          'createdAt'
+        ])
+        && data.id is string && data.id == announcementId && data.id.size() >= 1 && data.id.size() <= 128
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 140
+        && data.body is string && data.body.size() >= 1 && data.body.size() <= 1200
+        && data.categoryLabel is string && data.categoryLabel.size() >= 1 && data.categoryLabel.size() <= 40
+        && data.displayType is string && data.displayType in ['normal', 'popup']
+        && data.active is bool
+        && data.createdByUid is string && data.createdByUid == request.auth.uid && data.createdByUid.size() <= 128
+        && data.createdAt is string && data.createdAt.size() >= 1 && data.createdAt.size() <= 64;
+    }
+
+    function isValidHiddenWork(data, workDocId) {
+      return data.keys().hasAll([
+          'id',
+          'kind',
+          'title',
+          'normalizedTitle',
+          'hiddenByUid',
+          'hiddenAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'kind',
+          'workId',
+          'title',
+          'normalizedTitle',
+          'sourceUrl',
+          'normalizedUrl',
+          'coverUrl',
+          'hiddenByUid',
+          'hiddenAt'
+        ])
+        && data.id is string && data.id == workDocId && data.id.size() >= 1 && data.id.size() <= 128
+        && data.kind is string && data.kind in ['manhua', 'anime']
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 250
+        && data.normalizedTitle is string && data.normalizedTitle.size() >= 1 && data.normalizedTitle.size() <= 250
+        && data.hiddenByUid is string && data.hiddenByUid == request.auth.uid && data.hiddenByUid.size() <= 128
+        && data.hiddenAt is string && data.hiddenAt.size() >= 1 && data.hiddenAt.size() <= 64
+        && (!('workId' in data) || (data.workId is string && data.workId.size() <= 200))
+        && (!('sourceUrl' in data) || (data.sourceUrl is string && data.sourceUrl.size() <= 1000))
+        && (!('normalizedUrl' in data) || (data.normalizedUrl is string && data.normalizedUrl.size() <= 1000))
+        && (!('coverUrl' in data) || (data.coverUrl is string && data.coverUrl.size() <= 1000));
+    }
+
+    function isValidWorkComment(data, commentId) {
+      return data.keys().hasAll([
+          'id',
+          'workKey',
+          'workKind',
+          'workTitle',
+          'authorUid',
+          'authorName',
+          'isAdminAuthor',
+          'isSpoiler',
+          'text',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'workKey',
+          'workKind',
+          'workTitle',
+          'authorUid',
+          'authorName',
+          'authorAvatar',
+          'isAdminAuthor',
+          'isSpoiler',
+          'text',
+          'createdAt'
+        ])
+        && data.id is string && data.id == commentId && data.id.size() >= 1 && data.id.size() <= 128
+        && data.workKey is string && data.workKey.size() >= 1 && data.workKey.size() <= 250
+        && data.workKind is string && data.workKind in ['manhua', 'anime']
+        && data.workTitle is string && data.workTitle.size() >= 1 && data.workTitle.size() <= 250
+        && data.authorUid is string && data.authorUid == request.auth.uid && data.authorUid.size() <= 128
+        && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 60
+        && data.isAdminAuthor is bool
+        && data.isSpoiler is bool
+        && data.text is string && data.text.size() >= 1 && data.text.size() <= 600
+        && data.createdAt is string && data.createdAt.size() >= 1 && data.createdAt.size() <= 64
+        && (!('authorAvatar' in data) || (data.authorAvatar is string && data.authorAvatar.size() <= 1000));
+    }
+
+    // Owner-only user document & personal subcollections
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+      allow create: if isOwner(userId) && isVerifiedUser() && isValidId(userId)
+        && isValidUserProfile(incoming(), userId);
+      allow update: if isOwner(userId) && isVerifiedUser() && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName',
+          'titleBadge',
+          'bio',
+          'avatarUrl',
+          'avatarPresetId',
+          'accent',
+          'cardStyle',
+          'updatedAt'
+        ]);
+      allow delete: if isOwner(userId) && isVerifiedUser() && isValidId(userId);
+
+      match /preferences/{prefId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(prefId);
+        allow list: if isOwner(userId) && isValidId(userId) && resource.data.uid == request.auth.uid;
+        allow create: if isOwner(userId) && isVerifiedUser() && isValidId(userId) && prefId == 'site'
+          && isValidSitePreferences(incoming(), userId);
+        allow update: if isOwner(userId) && isVerifiedUser() && isValidId(userId) && prefId == 'site'
+          && isValidSitePreferences(incoming(), userId)
+          && incoming().uid == existing().uid
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'showAnime',
+            'showManhwa',
+            'showForeignManhwa',
+            'showMovies',
+            'themeMode',
+            'performanceMode',
+            'enableNewWorkNotifications',
+            'updatedAt'
+          ]);
+        allow delete: if isOwner(userId) && isVerifiedUser() && isValidId(userId) && isValidId(prefId);
+      }
+
+      match /readingList/{itemId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(itemId);
+        allow list: if isOwner(userId) && isValidId(userId) && resource.data.uid == request.auth.uid;
+        allow create: if isOwner(userId) && isVerifiedUser() && isValidId(userId) && isValidId(itemId)
+          && isValidReadingListItem(incoming(), userId);
+        allow update: if isOwner(userId) && isVerifiedUser() && isValidId(userId) && isValidId(itemId)
+          && isValidReadingListItem(incoming(), userId)
+          && incoming().uid == existing().uid
+          && incoming().manhuaId == existing().manhuaId
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'manhuaTitle',
+            'manhuaCover',
+            'listType',
+            'workType',
+            'sourceId',
+            'sourceUrl',
+            'addedAt'
+          ]);
+        allow delete: if isOwner(userId) && isVerifiedUser() && isValidId(userId) && isValidId(itemId);
+      }
+
+      match /history/{historyId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(historyId);
+        allow list: if isOwner(userId) && isValidId(userId) && resource.data.uid == request.auth.uid;
+        allow create: if isOwner(userId) && isVerifiedUser() && isValidId(userId) && isValidId(historyId)
+          && isValidHistoryItem(incoming(), userId);
+        allow update: if isOwner(userId) && isVerifiedUser() && isValidId(userId) && isValidId(historyId)
+          && isValidHistoryItem(incoming(), userId)
+          && incoming().uid == existing().uid
+          && incoming().manhuaId == existing().manhuaId
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'manhuaTitle',
+            'manhuaCover',
+            'chapterId',
+            'chapterTitle',
+            'chapterNumber',
+            'progressPercent',
+            'pageIndex',
+            'lastReadTime'
+          ]);
+        allow delete: if isOwner(userId) && isVerifiedUser() && isValidId(userId) && isValidId(historyId);
+      }
+
+      match /watchedEpisodes/{episodeId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(episodeId);
+        allow list: if isOwner(userId) && isValidId(userId) && resource.data.uid == request.auth.uid;
+        allow create: if isOwner(userId) && isVerifiedUser() && isValidId(userId) && isValidId(episodeId)
+          && isValidWatchedEpisode(incoming(), userId);
+        allow update: if isOwner(userId) && isVerifiedUser() && isValidId(userId) && isValidId(episodeId)
+          && isValidWatchedEpisode(incoming(), userId)
+          && incoming().uid == existing().uid
+          && incoming().key == existing().key
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'animeUrl',
+            'episodeUrl',
+            'episodeNumber',
+            'animeTitle',
+            'watchedAt'
+          ]);
+        allow delete: if isOwner(userId) && isVerifiedUser() && isValidId(userId) && isValidId(episodeId);
+      }
+    }
+
+    // Site Announcements (Admin writes, public reads active announcements)
+    match /siteAnnouncements/{announcementId} {
+      allow get: if isValidId(announcementId) && (existing().active == true || isAdmin());
+      allow list: if existing().active == true || isAdmin();
+      allow create: if isAdmin() && isValidId(announcementId)
+        && isValidSiteAnnouncement(incoming(), announcementId);
+      allow update: if isAdmin() && isValidId(announcementId)
+        && isValidSiteAnnouncement(incoming(), announcementId)
+        && incoming().id == existing().id
+        && incoming().createdByUid == existing().createdByUid
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title',
+          'body',
+          'categoryLabel',
+          'displayType',
+          'active'
+        ]);
+      allow delete: if isAdmin() && isValidId(announcementId);
+    }
+
+    // Hidden Works Registry (Admin hides/unhides works; public reads to filter site display)
+    match /hiddenWorks/{workDocId} {
+      allow get: if isValidId(workDocId);
+      allow list: if existing().kind in ['manhua', 'anime'];
+      allow create: if isAdmin() && isValidId(workDocId)
+        && isValidHiddenWork(incoming(), workDocId);
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(workDocId);
+    }
+
+    // Work Comments (Strictly on works, readable by all, writable by Google-authenticated users)
+    match /workComments/{commentId} {
+      allow get: if isValidId(commentId);
+      allow list: if existing().workKey is string && existing().workKey.size() >= 1;
+      allow create: if isVerifiedUser() && isValidId(commentId)
+        && isValidWorkComment(incoming(), commentId)
+        && (incoming().isAdminAuthor == false || isAdmin());
+      allow update: if false;
+      allow delete: if isVerifiedUser() && isValidId(commentId)
+        && (existing().authorUid == request.auth.uid || isAdmin());
+    }
+  }
+}

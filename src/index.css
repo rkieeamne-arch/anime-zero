@@ -1,0 +1,797 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Outfit:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Cairo", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", "Cairo", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+:root {
+  --az-black: #070507;
+  --az-black-deep: #040304;
+  --az-brown: #17100e;
+  --az-brown-elevated: #211613;
+  --az-brown-border: rgba(168, 108, 72, 0.24);
+  --az-red: #dc2626;
+  --az-red-dark: #991b1b;
+  --az-purple: #7c3aed;
+  --az-purple-soft: rgba(124, 58, 237, 0.16);
+  --az-cream: #f7f1eb;
+  --az-sand: #bba698;
+}
+
+/* Deep Night Dark Theme Mode */
+html[data-az-theme="dark"] {
+  --az-black: #040508;
+  --az-black-deep: #020305;
+  --az-brown: #0d1017;
+  --az-brown-elevated: #141824;
+  --az-brown-border: rgba(148, 163, 184, 0.18);
+  --az-cream: #f8fafc;
+  --az-sand: #94a3b8;
+}
+
+/* Morning Daylight Theme Mode */
+html[data-az-theme="light"] {
+  --az-black: #f3f4f8;
+  --az-black-deep: #e6e8f0;
+  --az-brown: #ffffff;
+  --az-brown-elevated: #f8fafc;
+  --az-brown-border: rgba(15, 23, 42, 0.12);
+  --az-cream: #111827;
+  --az-sand: #4b5563;
+}
+
+/* 60% Obsidian Black, 30% Espresso Brown Surfaces, 10% Crimson Red & Royal Purple Accents */
+body {
+  font-family: var(--font-sans);
+  background-color: var(--az-black);
+  color: var(--az-cream);
+  direction: rtl;
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -12%;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 65% 44% at 50% -4%, rgba(220, 38, 38, 0.22) 0%, rgba(7, 5, 7, 0) 66%),
+    radial-gradient(circle at 14% 32%, rgba(124, 58, 237, 0.18) 0%, rgba(7, 5, 7, 0) 48%),
+    radial-gradient(circle at 86% 78%, rgba(185, 28, 28, 0.15) 0%, rgba(7, 5, 7, 0) 50%);
+  animation: az-bg-breathe 16s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+html[data-az-theme="dark"] body::before {
+  background:
+    radial-gradient(ellipse 65% 44% at 50% -4%, rgba(124, 58, 237, 0.16) 0%, rgba(4, 5, 8, 0) 66%),
+    radial-gradient(circle at 16% 36%, rgba(220, 38, 38, 0.12) 0%, rgba(4, 5, 8, 0) 50%);
+}
+
+html[data-az-theme="light"] body::before {
+  background:
+    radial-gradient(ellipse 70% 45% at 50% -4%, rgba(220, 38, 38, 0.06) 0%, transparent 65%),
+    radial-gradient(circle at 14% 32%, rgba(124, 58, 237, 0.06) 0%, transparent 50%);
+  animation: none;
+}
+
+/* Dynamic Ambient Background Layers (Orbs, Light Beams, Embers, Subtle Cyber Grid) */
+@keyframes az-bg-breathe {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(-1.5%, 1.2%, 0) scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(1.5%, -1%, 0) scale(1.02);
+    opacity: 0.9;
+  }
+}
+
+@keyframes az-aurora-orb-1 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(7vw, 6vh, 0) scale(1.14) rotate(8deg);
+  }
+  66% {
+    transform: translate3d(-5vw, 10vh, 0) scale(0.95) rotate(-6deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes az-aurora-orb-2 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  40% {
+    transform: translate3d(-8vw, -6vh, 0) scale(1.18);
+  }
+  75% {
+    transform: translate3d(6vw, -9vh, 0) scale(0.92);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes az-aurora-beam {
+  0% {
+    transform: translate3d(-30%, -10%, 0) rotate(-22deg);
+    opacity: 0.18;
+  }
+  50% {
+    transform: translate3d(25%, 8%, 0) rotate(-18deg);
+    opacity: 0.42;
+  }
+  100% {
+    transform: translate3d(-30%, -10%, 0) rotate(-22deg);
+    opacity: 0.18;
+  }
+}
+
+@keyframes az-ember-rise {
+  0% {
+    transform: translate3d(0, 12vh, 0) scale(0.6);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(var(--ember-drift, 24px), -95vh, 0) scale(1.25);
+    opacity: 0;
+  }
+}
+
+@keyframes az-sheen-sweep {
+  0% {
+    transform: translate3d(-160%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.75;
+  }
+  48% {
+    transform: translate3d(260%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(260%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes az-fresh-border-pulse {
+  0%, 100% {
+    box-shadow:
+      0 10px 26px -10px rgba(0, 0, 0, 0.88),
+      0 0 18px -4px rgba(220, 38, 38, 0.34),
+      0 0 28px -10px rgba(124, 58, 237, 0.25);
+    border-color: rgba(239, 68, 68, 0.48);
+  }
+  50% {
+    box-shadow:
+      0 14px 32px -10px rgba(0, 0, 0, 0.92),
+      0 0 26px -2px rgba(220, 38, 38, 0.56),
+      0 0 38px -6px rgba(139, 92, 246, 0.42);
+    border-color: rgba(248, 113, 113, 0.8);
+  }
+}
+
+@keyframes az-float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes az-divider-flow {
+  0% {
+    transform: translate3d(-60%, 0, 0);
+  }
+  100% {
+    transform: translate3d(160%, 0, 0);
+  }
+}
+
+.az-aurora-orb-1 {
+  animation: az-aurora-orb-1 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.az-aurora-orb-2 {
+  animation: az-aurora-orb-2 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+.az-aurora-beam {
+  animation: az-aurora-beam 18s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.az-ember {
+  animation: az-ember-rise var(--ember-duration, 14s) linear infinite;
+  animation-delay: var(--ember-delay, 0s);
+  will-change: transform, opacity;
+}
+
+/* Startup Loader Animations */
+@keyframes az-loader-breathe {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.07);
+    opacity: 1;
+  }
+}
+
+@keyframes az-loader-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes az-loader-shimmer {
+  0% {
+    transform: translateX(-140%);
+  }
+  100% {
+    transform: translateX(380%);
+  }
+}
+
+.az-loader-aura {
+  animation: az-loader-breathe 3.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.az-loader-ring-outer {
+  animation: az-loader-spin 16s linear infinite;
+  will-change: transform;
+}
+
+.az-loader-ring-inner {
+  animation: az-loader-spin 11s linear infinite reverse;
+  will-change: transform;
+}
+
+.az-loader-shimmer {
+  animation: az-loader-shimmer 1.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Choreographed Non-Random Living Void-Crack & Screen-Fracture Cycle (18s deterministic) */
+@keyframes az-rift-shell {
+  0%, 8% {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+  20% {
+    opacity: 0.78;
+    transform: scale(1);
+  }
+  44% {
+    opacity: 0.88;
+    transform: scale(1.03);
+  }
+  62% {
+    opacity: 0.72;
+    transform: scale(0.99);
+  }
+  76%, 100% {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+}
+
+@keyframes az-rift-void-core {
+  0%, 10% {
+    transform: scale(0.08);
+    opacity: 0;
+  }
+  24% {
+    transform: scale(1);
+    opacity: 0.96;
+  }
+  46% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  64% {
+    transform: scale(0.92);
+    opacity: 0.85;
+  }
+  76%, 100% {
+    transform: scale(0.08);
+    opacity: 0;
+  }
+}
+
+@keyframes az-rift-crack-draw {
+  0%, 9% {
+    stroke-dashoffset: 240;
+    opacity: 0;
+  }
+  24% {
+    stroke-dashoffset: 0;
+    opacity: 0.9;
+  }
+  46% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  62% {
+    stroke-dashoffset: 0;
+    opacity: 0.72;
+  }
+  75%, 100% {
+    stroke-dashoffset: 240;
+    opacity: 0;
+  }
+}
+
+.az-rift-assembly {
+  animation: az-rift-shell 18s cubic-bezier(0.37, 0, 0.2, 1) infinite;
+  animation-delay: var(--rift-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.az-rift-core {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: az-rift-void-core 18s cubic-bezier(0.37, 0, 0.2, 1) infinite;
+  animation-delay: var(--rift-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.az-rift-crack {
+  stroke-dasharray: 240;
+  stroke-dashoffset: 240;
+  animation: az-rift-crack-draw 18s cubic-bezier(0.37, 0, 0.2, 1) infinite;
+  animation-delay: var(--rift-delay, 0s);
+  will-change: stroke-dashoffset, opacity;
+}
+
+.az-bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(248, 113, 113, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(167, 139, 250, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, black 15%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, black 15%, transparent 82%);
+}
+
+/* Specular light sweep on cards & posters */
+.az-sheen-layer {
+  position: relative;
+  overflow: hidden;
+}
+
+.az-sheen-layer::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -45%;
+  width: 42%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.06) 35%,
+    rgba(254, 202, 202, 0.22) 50%,
+    rgba(196, 181, 253, 0.14) 65%,
+    transparent 100%
+  );
+  transform: translate3d(-160%, 0, 0) skewX(-22deg);
+  opacity: 0;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  z-index: 15;
+}
+
+.group:hover .az-sheen-layer::after,
+.az-sheen-layer:hover::after {
+  transform: translate3d(380%, 0, 0) skewX(-22deg);
+  opacity: 1;
+}
+
+/* Automatic continuous sheen & luminous crimson/purple border for newly added chapters */
+.az-fresh-card {
+  position: relative;
+  overflow: hidden;
+  animation: az-fresh-border-pulse 3.4s ease-in-out infinite;
+}
+
+.az-fresh-card::before {
+  content: "";
+  position: absolute;
+  top: -15%;
+  bottom: -15%;
+  left: -35%;
+  width: 34%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(248, 113, 113, 0.12) 45%,
+    rgba(255, 255, 255, 0.16) 52%,
+    rgba(167, 139, 250, 0.12) 60%,
+    transparent 100%
+  );
+  animation: az-sheen-sweep 5.2s ease-in-out infinite;
+  z-index: 2;
+}
+
+.az-glow-divider {
+  position: relative;
+  overflow: hidden;
+}
+
+.az-glow-divider::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 32%;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(239, 68, 68, 0.9), rgba(168, 85, 247, 0.9), transparent);
+  animation: az-divider-flow 4.5s ease-in-out infinite;
+}
+
+.az-float-slow {
+  animation: az-float-slow 3.4s ease-in-out infinite;
+}
+
+/* Centered 3D Shatter & Reassemble Anime Zero Wordmark */
+.az-3d-stage {
+  perspective: 1100px;
+  transform-style: preserve-3d;
+}
+
+.az-brand-letter {
+  display: inline-block;
+  font-family: "Outfit", "Cairo", sans-serif;
+  font-weight: 900;
+  transform-style: preserve-3d;
+  background: linear-gradient(160deg, #fffaf5 0%, #fca5a5 44%, #dc2626 74%, #a855f7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  will-change: transform, opacity;
+}
+
+.az-brand-glow {
+  filter: drop-shadow(0 4px 12px rgba(220, 38, 38, 0.35));
+}
+
+.az-shard {
+  clip-path: polygon(50% 0%, 100% 45%, 65% 100%, 0% 60%);
+}
+
+/* Cut / Severed visual overlay for Mangatuk locked works and chapters */
+.az-cut-strip {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(220, 38, 38, 0.22),
+    rgba(220, 38, 38, 0.22) 8px,
+    rgba(10, 6, 8, 0.9) 8px,
+    rgba(10, 6, 8, 0.9) 16px
+  );
+  border-top: 1.5px dashed rgba(248, 113, 113, 0.78);
+  border-bottom: 1.5px dashed rgba(248, 113, 113, 0.78);
+}
+
+/* Clean Structural Surfaces */
+.surface-panel {
+  background: linear-gradient(180deg, rgba(25, 17, 14, 0.90) 0%, rgba(11, 8, 9, 0.96) 100%);
+  border: 1px solid var(--az-brown-border);
+  box-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.85);
+}
+
+html[data-az-theme="dark"] .surface-panel {
+  background: linear-gradient(180deg, rgba(16, 20, 30, 0.94) 0%, rgba(9, 11, 17, 0.98) 100%);
+  border-color: rgba(148, 163, 184, 0.18);
+}
+
+html[data-az-theme="light"] .surface-panel {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.11);
+  box-shadow: 0 12px 28px -14px rgba(15, 23, 42, 0.12);
+}
+
+/* Standalone Translucent Glowing Showcase Card (transparent tint + border + soft glow) */
+.showcase-standalone-card {
+  background: linear-gradient(145deg, rgba(24, 14, 22, 0.62) 0%, rgba(12, 8, 13, 0.74) 55%, rgba(20, 11, 14, 0.68) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 22px 50px -14px rgba(0, 0, 0, 0.88),
+    0 0 36px -10px rgba(124, 58, 237, 0.28),
+    0 0 22px -10px rgba(220, 38, 38, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.showcase-standalone-card:hover {
+  border-color: rgba(196, 181, 253, 0.34);
+  box-shadow:
+    0 24px 54px -14px rgba(0, 0, 0, 0.92),
+    0 0 42px -8px rgba(124, 58, 237, 0.36),
+    0 0 26px -8px rgba(220, 38, 38, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Animated Grid Cards with subtle translucent depth & soft glow */
+.manhwa-card {
+  background: linear-gradient(180deg, rgba(25, 17, 16, 0.78) 0%, rgba(11, 8, 10, 0.88) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(168, 108, 72, 0.24);
+  box-shadow:
+    0 10px 24px -10px rgba(0, 0, 0, 0.85),
+    0 0 14px -8px rgba(124, 58, 237, 0.14);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.22s ease,
+              box-shadow 0.22s ease;
+}
+
+.manhwa-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(220, 38, 38, 0.62);
+  box-shadow:
+    0 20px 38px -12px rgba(185, 28, 28, 0.4),
+    0 0 28px -6px rgba(124, 58, 237, 0.34);
+}
+
+html[data-az-theme="dark"] .manhwa-card {
+  background: linear-gradient(180deg, rgba(17, 21, 31, 0.92) 0%, rgba(10, 12, 19, 0.96) 100%);
+  border-color: rgba(148, 163, 184, 0.18);
+}
+
+html[data-az-theme="light"] .manhwa-card {
+  background: #ffffff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-color: rgba(15, 23, 42, 0.1);
+  box-shadow: 0 8px 20px -10px rgba(15, 23, 42, 0.12);
+}
+
+html[data-az-theme="light"] .manhwa-card:hover {
+  border-color: rgba(220, 38, 38, 0.48);
+  box-shadow: 0 14px 28px -12px rgba(220, 38, 38, 0.22);
+}
+
+/* Light Mode Typography & Surface Harmonization */
+html[data-az-theme="light"] .az-brand-letter {
+  background: linear-gradient(160deg, #111827 0%, #dc2626 52%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html[data-az-theme="light"] .az-brand-glow {
+  filter: drop-shadow(0 2px 6px rgba(220, 38, 38, 0.18));
+}
+
+html[data-az-theme="light"] .text-\[\#f7f1eb\] {
+  color: #111827;
+}
+
+html[data-az-theme="light"] .text-\[\#bba698\],
+html[data-az-theme="light"] .text-\[\#c7b5a8\],
+html[data-az-theme="light"] .text-\[\#e2d4c8\] {
+  color: #4b5563;
+}
+
+html[data-az-theme="light"] .text-purple-300,
+html[data-az-theme="light"] .text-purple-300\/90 {
+  color: #6d28d9;
+}
+
+html[data-az-theme="light"] .text-amber-300 {
+  color: #b45309;
+}
+
+html[data-az-theme="light"] .bg-\[\#130b09\]\/95,
+html[data-az-theme="light"] .bg-\[\#19110e\],
+html[data-az-theme="light"] .bg-\[\#1a1110\] {
+  background-color: #ffffff;
+}
+
+html[data-az-theme="light"] .bg-\[\#0c0808\],
+html[data-az-theme="light"] .bg-\[\#1a100e\],
+html[data-az-theme="light"] .bg-\[\#211613\] {
+  background-color: #f3f4f6;
+}
+
+html[data-az-theme="light"] .divide-white\/10 > :not(:last-child) {
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+/* Clean Editorial Buttons (no heavy 3D blocks on every control) */
+.btn-crimson {
+  background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+  color: #ffffff;
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  box-shadow: 0 8px 20px -6px rgba(220, 38, 38, 0.48);
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.16s ease,
+              box-shadow 0.16s ease;
+}
+
+.btn-crimson:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -6px rgba(220, 38, 38, 0.58);
+}
+
+.btn-crimson:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-brown {
+  background: var(--az-brown);
+  color: var(--az-cream);
+  border: 1px solid var(--az-brown-border);
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.16s ease,
+              background-color 0.16s ease,
+              color 0.16s ease;
+}
+
+.btn-brown:hover:not(:disabled) {
+  background: var(--az-brown-elevated);
+  border-color: rgba(220, 38, 38, 0.45);
+  transform: translateY(-1px);
+}
+
+.btn-purple {
+  background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+  color: #ffffff;
+  border: 1px solid rgba(196, 181, 253, 0.32);
+  box-shadow: 0 8px 20px -6px rgba(124, 58, 237, 0.45);
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.16s ease,
+              box-shadow 0.16s ease;
+}
+
+.btn-purple:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+/* High Performance Mode: strips visual effects, animations, blurs & expensive shadows */
+html[data-az-perf="true"] body::before {
+  animation: none !important;
+  display: none !important;
+}
+
+html[data-az-perf="true"] *,
+html[data-az-perf="true"] *::before,
+html[data-az-perf="true"] *::after {
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0s !important;
+}
+
+html[data-az-perf="true"] .backdrop-blur-md,
+html[data-az-perf="true"] .backdrop-blur-xl,
+html[data-az-perf="true"] .backdrop-blur-sm,
+html[data-az-perf="true"] .backdrop-blur-xs,
+html[data-az-perf="true"] .manhwa-card,
+html[data-az-perf="true"] .showcase-standalone-card {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-az-perf="true"] .az-sheen-layer::after,
+html[data-az-perf="true"] .az-fresh-card::before,
+html[data-az-perf="true"] .az-glow-divider::after {
+  display: none !important;
+}
+
+html[data-az-perf="true"] .manhwa-card:hover,
+html[data-az-perf="true"] .btn-crimson:hover,
+html[data-az-perf="true"] .btn-brown:hover,
+html[data-az-perf="true"] .btn-purple:hover {
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  .az-aurora-orb-1,
+  .az-aurora-orb-2,
+  .az-aurora-beam,
+  .az-ember,
+  .az-loader-aura,
+  .az-loader-ring-outer,
+  .az-loader-ring-inner,
+  .az-loader-shimmer,
+  .az-rift-assembly,
+  .az-rift-core,
+  .az-rift-crack,
+  .az-fresh-card,
+  .az-fresh-card::before,
+  .az-glow-divider::after,
+  .az-float-slow {
+    animation: none !important;
+  }
+  .az-rift-assembly {
+    opacity: 0.28 !important;
+  }
+  .az-rift-crack {
+    stroke-dashoffset: 0 !important;
+  }
+  .az-sheen-layer::after {
+    display: none !important;
+  }
+  .manhwa-card:hover,
+  .btn-crimson:hover,
+  .btn-brown:hover,
+  .btn-purple:hover,
+  .showcase-standalone-card {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--az-black);
+}
+::-webkit-scrollbar-thumb {
+  background: #442b23;
+  border-radius: 4px;
+}
+html[data-az-theme="light"] ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b91c1c;
+}
+
+/* Custom styled selects */
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e11d48' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left 0.75rem center;
+  background-size: 1.15em;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

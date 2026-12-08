@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <title>Page not found | Free Web Novel</title>
+    <meta name="keywords" content="Page not found">
+    <meta name="description" content="Page not found. Read Novels online for free.">
+    <meta property="og:title" content="Page not found | Free Web Novel">
+    <meta property="og:description" content="Page not found. Read Novels online for free."> 
+        <meta name='viewport' content='width=device-width, initial-scale=1.0, maximum-scale=1.0' />
+    <meta name="robots" content="index,follow" />
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge,chrome=1">
+    <link rel="shortcut icon" type="image/x-icon" href="/static/freewebnovel/favicon.ico" media="screen">
+    <link rel="preload" href="/static/freewebnovel/fonts/RobotoCondensed-Regular.woff" as="font" crossorigin="anonymous">
+    <link rel="preload" href="/static/freewebnovel/fonts/glyphicons-halflings-regular.woff2" as="font" crossorigin="anonymous">
+    <link rel="stylesheet" href="/static/freewebnovel/css/style.css?v=26.7.30" />
+    <link rel="stylesheet" href="/static/freewebnovel/css/font.css?v=1.7">
+    <script src="/static/freewebnovel/js/nav-early.js?v=1.1"></script>
+    <script src="/static/freewebnovel/js/jquery.js"></script>
+    <script src="/static/freewebnovel/js/lib.js?v=26.7.17"></script>
+</head>
+<body class="">
+    <div class="header">
+        <div class="head">
+            <div class="wp">
+                <div class="head-pc">
+                    <div class="logo">
+                        <a href="/home"><img src="/static/freewebnovel/images/logo.png?v=26.6.30" width="118" height="34" alt="Free Web Novel" title="Free Web Novel"></a>
+                    </div>
+                    <ul class="ul-nav">
+                        <li>
+                            <a href="javascript:;" class="v1">
+                                <span class="glyphicon glyphicon-list"></span>
+                                Novel list
+                                <div class="caret"></div>
+                            </a>
+                            <div class="m-dl">
+                                <dl class="d1">
+                                    <dd><a href="/library"><span class="glyphicon glyphicon-book"></span>Your Library</a></dd>
+                                    <dd><a href="/sort/latest-novel"><span class="glyphicon glyphicon-edit"></span>Latest Novels</a></dd>
+                                    <dd><a href="/sort/latest-release"><span class="glyphicon glyphicon-refresh"></span>Latest Release</a></dd>
+                                    <dd><a href="/sort/most-popular"><span class="glyphicon glyphicon-fire"></span>Most Popular</a></dd>
+                                    <dd><a href="/sort/completed-novel"><span class="glyphicon glyphicon-check"></span>Completed Novels</a></dd>
+                                </dl>
+                            </div>
+                        </li>
+                        <li>
+                            <a href="javascript:;" class="v1">
+                                <span class="glyphicon glyphicon-list"></span>
+                                Genres
+                                <div class="caret"></div>
+                            </a>
+                            <div class="m-dl m-dl-1">
+                                <dl class="d2">
+                                    <dd><a href="/genre/Action" class="a1">Action</a></dd>
+                                    <dd><a href="/genre/Adult">Adult</a></dd>
+                                    <dd><a href="/genre/Adventure" class="a2">Adventure</a></dd>
+                                    <dd><a href="/genre/Comedy">Comedy</a></dd>
+                                    <dd><a href="/genre/Drama">Drama</a></dd>
+                                    <dd><a href="/genre/Eastern">Eastern</a></dd>
+                                    <dd><a href="/genre/Ecchi">Ecchi</a></dd>
+                                    <dd><a href="/genre/Fantasy">Fantasy</a></dd>
+                                    <dd><a href="/genre/Game">Game</a></dd>
+                                </dl>
+                                <dl class="d2">
+                                    <dd><a href="/genre/Gender+Bender">Gender Bender</a></dd>
+                                    <dd><a href="/genre/Harem">Harem</a></dd>
+                                    <dd><a href="/genre/Historical">Historical</a></dd>
+                                    <dd><a href="/genre/Horror">Horror</a></dd>
+                                    <dd><a href="/genre/Josei">Josei</a></dd>
+                                    <dd><a href="/genre/Martial+Arts" class="a3">Martial Arts</a></dd>
+                                    <dd><a href="/genre/Mature">Mature</a></dd>
+                                    <dd><a href="/genre/Mecha">Mecha</a></dd>
+                                    <dd><a href="/genre/Mystery">Mystery</a></dd>
+                                </dl>
+                                <dl class="d2">
+                                    <dd><a href="/genre/Psychological">Psychological</a></dd>
+                                    <dd><a href="/genre/Reincarnation">Reincarnation</a></dd>
+                                    <dd><a href="/genre/Romance" class="a4">Romance</a></dd>
+                                    <dd><a href="/genre/School+Life">School Life</a></dd>
+                                    <dd><a href="/genre/Sci-fi">Sci-fi</a></dd>
+                                    <dd><a href="/genre/Seinen">Seinen</a></dd>
+                                    <dd><a href="/genre/Shoujo">Shoujo</a></dd>
+                                    <dd><a href="/genre/Shounen+Ai">Shounen Ai</a></dd>
+                                    <dd><a href="/genre/Shounen">Shounen</a></dd>
+                                </dl>
+                                <dl class="d2">
+                                    <dd><a href="/genre/Slice+of+Life">Slice of Life</a></dd>
+                                    <dd><a href="/genre/Smut">Smut</a></dd>
+                                    <dd><a href="/genre/Sports">Sports</a></dd>
+                                    <dd><a href="/genre/Supernatural" class="a5">Supernatural</a></dd>
+                                    <dd><a href="/genre/Tragedy">Tragedy</a></dd>
+                                    <dd><a href="/genre/Wuxia">Wuxia</a></dd>
+                                    <dd><a href="/genre/Xianxia">Xianxia</a></dd>
+                                    <dd><a href="/genre/Xuanhuan">Xuanhuan</a></dd>
+                                    <dd><a href="/genre/Yaoi">Yaoi</a></dd>
+                                </dl>
+                            </div>
+                        </li>
+                        
+                    </ul>
+                    <div class="light-switch ">
+                    </div>
+                    <div class="hdr">
+                                                    <a href="javascript:;" class="share-qr js-qr">
+                              <i class="glyphicon glyphicon-user" onclick="loginPopups()"></i>
+                              <div class="hv-img">
+                              </div>
+                            </a>
+                                                    <a href="/history" class="reading" title="Your Reading Novels"></a>
+                        <div class="soBox">
+					        <form action="/search" method="post" class="inp" id="form">
+                            <input type="text" class="inp" id="searchkey" name="searchkey" placeholder="Search...">
+                            <button type="submit" class="btn">
+                                <span class="glyphicon glyphicon-search"></span>
+                            </button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="nav-m">
+                        <div class="light-switch ">
+                        </div>
+                        <a href="/history" class="reading" title="Your Reading Novels"></a>
+                        <span class="menuBtn"><b></b><b></b><b></b></span>
+                    </div>
+                </div>
+                <script>
+                    var thisURL = document.URL;
+                    var tit = document.title
+    
+                    $('.share-qr').click(function (e) { 
+                      e.stopPropagation();
+                      $(this).find('.hv-img').stop().slideToggle();
+                    });
+                    $('body').click(function (e) { 
+                      $('.hv-img').stop().slideUp();
+                    });
+	    			    $('.menuBtn').click(function(event) {
+    			        $(this).toggleClass('open');
+    			        $('.head-m').stop().slideToggle();
+    			    });
+				    </script>            </div>
+            <div class="head-m">
+                <ul class="ul-nav TAB_CLICK" id=".m-taber">
+                    <li>
+                        <a href="javascript:;" class="v1">
+                            <span class="glyphicon glyphicon-list"></span>
+                            Novel list
+                            <div class="caret"></div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="javascript:;" class="v1">
+                            <span class="glyphicon glyphicon-list"></span>
+                            Genres
+                            <div class="caret"></div>
+                        </a>
+                    </li>
+                </ul>
+                <div class="m-taber">
+                    <div class="m-dl">
+                        <dl class="d1">
+                            <dd><a href="/library"><span class="glyphicon glyphicon-book"></span>Your Library</a></dd>
+                            <dd><a href="/sort/latest-novel"><span class="glyphicon glyphicon-edit"></span>Latest Novels</a></dd>
+                            <dd><a href="/sort/latest-release"><span class="glyphicon glyphicon-refresh"></span>Latest Release</a></dd>
+                            <dd><a href="/sort/most-popular"><span class="glyphicon glyphicon-fire"></span>Most Popular</a></dd>
+                            <dd><a href="/sort/completed-novel"><span class="glyphicon glyphicon-check"></span>Completed Novels</a></dd>
+                        </dl>
+                    </div>
+                </div>
+                <div class="m-taber">
+                    <div class="m-dl m-dl-1">
+                        <dl class="d2">
+                            <dd><a href="/genre/Action" class="a1">Action</a></dd>
+                            <dd><a href="/genre/Adult">Adult</a></dd>
+                            <dd><a href="/genre/Adventure" class="a2">Adventure</a></dd>
+                            <dd><a href="/genre/Comedy">Comedy</a></dd>
+                            <dd><a href="/genre/Drama">Drama</a></dd>
+                            <dd><a href="/genre/Eastern">Eastern</a></dd>
+                            <dd><a href="/genre/Ecchi">Ecchi</a></dd>
+                            <dd><a href="/genre/Fantasy">Fantasy</a></dd>
+                            <dd><a href="/genre/Gender+Bender">Gender Bender</a></dd>
+                            <dd><a href="/genre/Harem">Harem</a></dd>
+                            <dd><a href="/genre/Historical">Historical</a></dd>
+                            <dd><a href="/genre/Horror">Horror</a></dd>
+                            <dd><a href="/genre/Josei">Josei</a></dd>
+                            <dd><a href="/genre/Game">Game</a></dd>
+                            <dd><a href="/genre/Martial+Arts" class="a3">Martial Arts</a></dd>
+                            <dd><a href="/genre/Mature">Mature</a></dd>
+                            <dd><a href="/genre/Mecha">Mecha</a></dd>
+                            <dd><a href="/genre/Mystery">Mystery</a></dd>
+                            <dd><a href="/genre/Psychological">Psychological</a></dd>
+                            <dd><a href="/genre/Reincarnation">Reincarnation</a></dd>
+                            <dd><a href="/genre/Romance" class="a4">Romance</a></dd>
+                            <dd><a href="/genre/School+Life">School Life</a></dd>
+                            <dd><a href="/genre/Sci-fi">Sci-fi</a></dd>
+                            <dd><a href="/genre/Seinen">Seinen</a></dd>
+                            <dd><a href="/genre/Shoujo">Shoujo</a></dd>
+                            <dd><a href="/genre/Shounen+Ai">Shounen Ai</a></dd>
+                            <dd><a href="/genre/Shounen">Shounen</a></dd>
+                            <dd><a href="/genre/Slice+of+Life">Slice of Life</a></dd>
+                            <dd><a href="/genre/Smut">Smut</a></dd>
+                            <dd><a href="/genre/Sports">Sports</a></dd>
+                            <dd><a href="/genre/Supernatural" class="a5">Supernatural</a></dd>
+                            <dd><a href="/genre/Tragedy">Tragedy</a></dd>
+                            <dd><a href="/genre/Wuxia">Wuxia</a></dd>
+                            <dd><a href="/genre/Xianxia">Xianxia</a></dd>
+                            <dd><a href="/genre/Xuanhuan">Xuanhuan</a></dd>
+                            <dd><a href="/genre/Yaoi">Yaoi</a></dd>
+                        </dl>
+                    </div>
+                </div>
+                        
+                                             
+                            <a href="javascript:loginPopups();" class="color1 flex-center hidden-no-pc" style="background: var(--bg1);padding: 0.5em 1em;margin: 1em;gap: 0.5em;border-radius:4px">
+                                <span class="glyphicon glyphicon-user" style="top: 0"></span>
+                                <span>Login/Signup</span>
+                            </a>
+                                  <div class="soBox">
+					        <form action="/search" method="post" class="inp" id="m_form">
+                            <input type="text" class="inp" id="m_searchkey" name="searchkey" placeholder="Search...">
+                            <button type="submit" class="btn">
+                                <span class="glyphicon glyphicon-search"></span>
+                            </button>
+                            </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- sort -->
+        <div class="cur">
+            <div class="wp">
+                <a href="/home" class="home" title="Read Novels Online For Free"><span class="glyphicon glyphicon-home"></span> Home</a>
+                <i></i>
+                <a href="#" title="Page not found">404</a>
+            </div>
+        </div>
+    </div>
+    <div class="main">
+        <div class="wp">
+           <div style="padding: 0px 15px" align="center">
+           	<h1 style="margin-top:130px">
+           		<div style="font-size:60px;color:#f10e8a">404</div>
+           		<div style="font-size:30px;color:#008c7f">Page not found</div>
+           	</h1>
+           	<div>
+           		<span style="display:block;font-size:16px;padding-bottom:15px">
+           			The address you accessed is incorrect or deleted, please go back or use the search engine.
+           		</span>
+           		<a href="/" style="color:#428bca">Go to homepage</a>
+           		<br/>
+           		<a href="javascript:history.back()" style="color:#428bca">Return to the previous page</a>
+           	</div>
+    	</div>
+    	</div>
+    </div>	
+    <!-- /sort -->
+<!-- footer -->
+    <a href="javascript:;" id="goTop">
+            <span class="glyphicon glyphicon-circle-arrow-up"></span>
+        </a>
+    </div>
+    <div class="footer skiptranslate" translate="no">
+        <div class="wp">
+            <div class="ll">
+                <a href="/home" title="Free Web Novel">Freewebnovel.Com</a><br>Read Books Online &amp; Free Novels Online
+            </div>
+            <div class="rr">
+                <a href="/contact" title="Contact us">Contact</a> - <a href="/sitemap.xml" title="Sitemap" target="_blank">Sitemap</a>
+                <br><a href="/privacypolicy" title="Privacy Policy"> Privacy Policy</a> &amp; <a href="/termsofuse" title="Terms of use"> Terms of use</a>
+            </div>
+        </div>
+    </div>
+    <!-- log in -->
+    <div id="login" class="e-login-wrapper flex-row justify-center align-center skiptranslate" translate="no"
+         style="z-index: 1000;position: fixed;left: 0;top: 0;right: 0;bottom: 0;display: none">
+        <div class="flex-col e-login-container">
+            <div onclick="loginPopups()" class="flex-row color1 justify-end"
+                 style="position: absolute;top: 5%;right: 5%">
+                <span class="glyphicon glyphicon-remove" style="cursor: pointer;"></span>
+            </div>
+            <div class="flex-row color1 f24">Welcome to Freewebnovel</div>
+            <div class="color2" style="text-align: center;font-size: 16px;">Create or log into your account to access terrific novels and protect your data.</div>
+            <div class="e-login-button" style="position:relative;">
+                <img style="position: absolute" src="/static/freewebnovel/images/Google.png" width="32" height="32" alt="">
+                <a href="/login"><div>Log in with Google</div></a>
+            </div>
+            <div style="text-align: center;">
+                <span class="color2">Don’t Have an account? Click above to create an account.</span>
+                <!--<a href="#" style="color: var(--main-color)">Sign up with your email address.</a>-->
+            </div>
+            <div>
+                <a href="/termsofuse" style="color: var(--main-color)">Terms of Service</a>
+                <span>/</span>
+                <a href="/privacypolicy" style="color: var(--main-color)">Privacy Policy</a>
+            </div>
+        </div>
+    </div>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1Z2JMDX1K4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-1Z2JMDX1K4');
+</script>	<script>
+	    // Login pop-up window
+	    function loginPopups() {
+	        let login = document.querySelector('#login')
+	        if (login.style.display !== 'none')
+	            login.style.display = 'none'
+	        else
+	            login.style.display = ''
+	    }
+	</script>
+		<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a1ca66445d4697ab',t:'MTc4NDMwMzM5Ng=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script defer src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon='{"version":"2024.11.0","token":"3dfd337b6d8847e985544a8c990b61b1","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body></html>
+

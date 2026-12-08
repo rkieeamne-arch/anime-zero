@@ -1,0 +1,8 @@
+{
+  "name": "Remix  Anime Zero ",
+  "description": "منصة مانهو متكاملة لعرض أحدث فصول المانجا والويب تونز بجودة فائقة السرعة مع ميزة تتبع سجل القراءات والمزامنة السحابية وتخصيص تجربة القراءة والتحكم الكامل بالوضع الليلي وتكبير الصفحات.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

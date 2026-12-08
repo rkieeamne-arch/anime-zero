@@ -1,0 +1,204 @@
+{
+  "entities": {
+    "userProfile": {
+      "title": "UserProfile",
+      "description": "User customization profile stored when signed in with Google",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "titleBadge": { "type": "string", "maxLength": 60 },
+        "bio": { "type": "string", "maxLength": 240 },
+        "avatarUrl": { "type": "string", "maxLength": 1000 },
+        "avatarPresetId": { "type": "string", "maxLength": 40 },
+        "accent": {
+          "type": "string",
+          "enum": ["crimson", "purple", "emerald", "sky", "amber"]
+        },
+        "cardStyle": {
+          "type": "string",
+          "enum": ["clean", "glow", "classic"]
+        },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["uid", "displayName", "updatedAt"]
+    },
+    "sitePreferences": {
+      "title": "SitePreferences",
+      "description": "User display, theme, and performance preferences",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "showAnime": { "type": "boolean" },
+        "showManhwa": { "type": "boolean" },
+        "showForeignManhwa": { "type": "boolean" },
+        "showMovies": { "type": "boolean" },
+        "themeMode": { "type": "string", "enum": ["default", "dark", "light"] },
+        "performanceMode": { "type": "boolean" },
+        "enableNewWorkNotifications": { "type": "boolean" },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["uid", "showAnime", "showManhwa", "themeMode", "updatedAt"]
+    },
+    "readingListItem": {
+      "title": "ReadingListItem",
+      "description": "User saved manhwa/anime list or favorite item",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "manhuaId": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "manhuaTitle": { "type": "string", "minLength": 1, "maxLength": 250 },
+        "manhuaCover": { "type": "string", "maxLength": 1000 },
+        "listType": {
+          "type": "string",
+          "enum": ["watched", "reading", "plan", "dropped", "favorite"]
+        },
+        "workType": { "type": "string", "enum": ["manhua", "novel", "anime"] },
+        "sourceId": { "type": "string", "maxLength": 60 },
+        "sourceUrl": { "type": "string", "maxLength": 1000 },
+        "addedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["uid", "manhuaId", "manhuaTitle", "listType", "addedAt"]
+    },
+    "historyItem": {
+      "title": "ReadingHistoryItem",
+      "description": "User reading history entry",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "manhuaId": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "manhuaTitle": { "type": "string", "minLength": 1, "maxLength": 250 },
+        "manhuaCover": { "type": "string", "maxLength": 1000 },
+        "chapterId": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "chapterTitle": { "type": "string", "maxLength": 200 },
+        "chapterNumber": { "type": "number" },
+        "progressPercent": { "type": "number" },
+        "pageIndex": { "type": "number" },
+        "lastReadTime": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["uid", "manhuaId", "manhuaTitle", "chapterId", "lastReadTime"]
+    },
+    "watchedEpisodeItem": {
+      "title": "WatchedEpisodeRecord",
+      "description": "User watched anime episode record",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "key": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "animeUrl": { "type": "string", "maxLength": 1000 },
+        "episodeUrl": { "type": "string", "maxLength": 1000 },
+        "episodeNumber": { "type": "number" },
+        "animeTitle": { "type": "string", "minLength": 1, "maxLength": 250 },
+        "watchedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["uid", "key", "animeTitle", "episodeNumber", "watchedAt"]
+    },
+    "siteAnnouncement": {
+      "title": "SiteAnnouncement",
+      "description": "Admin-published site announcement (normal feed or once-per-visitor popup)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "categoryLabel": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "displayType": { "type": "string", "enum": ["normal", "popup"] },
+        "active": { "type": "boolean" },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "minLength": 1, "maxLength": 64 }
+      },
+      "required": [
+        "id",
+        "title",
+        "body",
+        "categoryLabel",
+        "displayType",
+        "active",
+        "createdByUid",
+        "createdAt"
+      ]
+    },
+    "hiddenWork": {
+      "title": "HiddenWork",
+      "description": "Admin-hidden manhwa or anime work suppressed from appearing on the site",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "kind": { "type": "string", "enum": ["manhua", "anime"] },
+        "workId": { "type": "string", "maxLength": 200 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 250 },
+        "normalizedTitle": { "type": "string", "minLength": 1, "maxLength": 250 },
+        "sourceUrl": { "type": "string", "maxLength": 1000 },
+        "normalizedUrl": { "type": "string", "maxLength": 1000 },
+        "coverUrl": { "type": "string", "maxLength": 1000 },
+        "hiddenByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "hiddenAt": { "type": "string", "minLength": 1, "maxLength": 64 }
+      },
+      "required": ["id", "kind", "title", "normalizedTitle", "hiddenByUid", "hiddenAt"]
+    },
+    "workComment": {
+      "title": "WorkComment",
+      "description": "Google-authenticated reader comment strictly on works (manhwa/anime), never on chapters or episodes",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "workKey": { "type": "string", "minLength": 1, "maxLength": 250 },
+        "workKind": { "type": "string", "enum": ["manhua", "anime"] },
+        "workTitle": { "type": "string", "minLength": 1, "maxLength": 250 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "authorAvatar": { "type": "string", "maxLength": 1000 },
+        "isAdminAuthor": { "type": "boolean" },
+        "isSpoiler": { "type": "boolean" },
+        "text": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "createdAt": { "type": "string", "minLength": 1, "maxLength": 64 }
+      },
+      "required": [
+        "id",
+        "workKey",
+        "workKind",
+        "workTitle",
+        "authorUid",
+        "authorName",
+        "isAdminAuthor",
+        "isSpoiler",
+        "text",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "userProfile",
+      "description": "Owner-only user profile customization document"
+    },
+    "/users/{userId}/preferences/{prefId}": {
+      "schema": "sitePreferences",
+      "description": "Owner-only site display and theme preferences"
+    },
+    "/users/{userId}/readingList/{itemId}": {
+      "schema": "readingListItem",
+      "description": "Owner-only saved favorites and reading list items"
+    },
+    "/users/{userId}/history/{historyId}": {
+      "schema": "historyItem",
+      "description": "Owner-only manhwa reading history items"
+    },
+    "/users/{userId}/watchedEpisodes/{episodeId}": {
+      "schema": "watchedEpisodeItem",
+      "description": "Owner-only watched anime episodes log"
+    },
+    "/siteAnnouncements/{announcementId}": {
+      "schema": "siteAnnouncement",
+      "description": "Publicly readable active site announcements; writable only by site admin"
+    },
+    "/hiddenWorks/{workDocId}": {
+      "schema": "hiddenWork",
+      "description": "Publicly readable hidden works registry; writable only by site admin"
+    },
+    "/workComments/{commentId}": {
+      "schema": "workComment",
+      "description": "Publicly readable comments on works; creatable by verified Google users and deletable by author or admin"
+    }
+  }
+}
