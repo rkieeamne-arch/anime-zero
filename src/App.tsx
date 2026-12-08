@@ -98,7 +98,6 @@ import MovieDetailsView from "./views/MovieDetailsView";
 import ProfileView from "./views/ProfileView";
 import SiteSettingsView from "./views/SiteSettingsView";
 import AdminView from "./views/AdminView";
-import ApiPortalView from "./views/ApiPortalView";
 
 const ADMIN_EMAIL = "rkieeamne@gmail.com";
 const SEEN_POPUPS_STORAGE_KEY = "az_seen_popup_announcements_v1";
@@ -141,8 +140,7 @@ type BrowseView =
   | "notifications"
   | "profile"
   | "settings"
-  | "admin"
-  | "api-portal";
+  | "admin";
 
 export default function App() {
   const [currentView, setCurrentView] = useState<
@@ -1620,13 +1618,6 @@ export default function App() {
           />
         )}
 
-        {currentView === "api-portal" && (
-          <ApiPortalView
-            themeMode={sitePrefs.themeMode}
-            onBack={() => handleNavigate(lastBrowseView || "home")}
-          />
-        )}
-
         {currentView === "favorites" && (
           <FavoritesView
             readingList={readingList}
@@ -1745,7 +1736,6 @@ export default function App() {
           onOpenProfile={() => handleNavigate("profile")}
           onOpenSettings={() => handleNavigate("settings")}
           onOpenAdmin={() => handleNavigate("admin")}
-          onOpenApiPortal={() => handleNavigate("api-portal")}
           isAdmin={isAdmin}
           currentView={currentView}
           performanceMode={sitePrefs.performanceMode}

@@ -1,12 +1,11 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { User, Settings, X, SlidersHorizontal, ShieldCheck, Code2 } from "lucide-react";
+import { User, Settings, X, SlidersHorizontal, ShieldCheck } from "lucide-react";
 
 interface FloatingMenuFabProps {
   onOpenProfile: () => void;
   onOpenSettings: () => void;
   onOpenAdmin?: () => void;
-  onOpenApiPortal?: () => void;
   isAdmin?: boolean;
   currentView: string;
   performanceMode?: boolean;
@@ -16,7 +15,6 @@ export default function FloatingMenuFab({
   onOpenProfile,
   onOpenSettings,
   onOpenAdmin,
-  onOpenApiPortal,
   isAdmin = false,
   currentView,
   performanceMode = false,
@@ -90,22 +88,6 @@ export default function FloatingMenuFab({
         onOpenSettings();
       },
     },
-    ...(onOpenApiPortal
-      ? [
-          {
-            id: "fab-open-api-portal-btn",
-            label: "بوابة API",
-            icon: Code2,
-            isActive: currentView === "api-portal",
-            circleClass:
-              "bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-[0_8px_22px_-4px_rgba(16,185,129,0.55)] border border-emerald-300/35",
-            onClick: () => {
-              setIsOpen(false);
-              onOpenApiPortal();
-            },
-          },
-        ]
-      : []),
   ];
 
   return (
